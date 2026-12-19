@@ -40,3 +40,17 @@ Supersedes earlier visual instructions. Cinematic red hero, cream text, gold acc
 - Homepage secondary content reduced to navigation and collapsible original posters. Preserve Information, Village, Games and registration routes.
 - Countdown remains 14:00 UAE; event schedule 13:00–20:00.
 - Browser visual acceptance remains pending; do not claim it passed.
+
+
+## V5.2 — Homepage viewport fix (supersedes V5.1 homepage layout)
+- Home is a single full-width red hero; remove the entire Hương vị Tết quê nhà section and duplicate links. Contest poster moves to Information; event poster remains in Registration.
+- Keep organizer names visible above title, countdown, date, venue and balanced CTAs. Header and mobile navigation participate in normal flow on Home; allow natural scrolling on short screens, never clip content. Reset scroll on every Home navigation, including repeated clicks.
+- Preserve other pages, assets, countdown and games.
+
+
+## V5.3 — Three-zone responsive homepage
+Preserve V5.2 content and red background. Top-center organizers; middle-center title, countdown, date and venue; bottom-center equal-width CTAs above mobile navigation. Use intrinsic CSS grid rows, flexible middle space and natural vertical overflow on short screens. No fixed clipping or absolute positioning of content. Preserve all other routes and assets.
+
+
+## V5.4 — CTA clearance
+Keep the three-zone home layout. Reserve at least 32 CSS px between CTA bottom and mobile navigation top, and 48 CSS px below CTA on desktop. Mobile navigation stays in normal flow on home and respects safe-area inset. Short viewports may scroll naturally. Preserve equal CTA dimensions and all other features.

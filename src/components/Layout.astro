@@ -1,0 +1,79 @@
+---
+import { name, description, navigation } from '../data/site';
+import '../styles/site.css';
+interface Props {
+  title?: string;
+  localOnly?: boolean;
+}
+const { title, localOnly } = Astro.props;
+const path = Astro.url.pathname;
+const home = path === '/';
+const current = (url: string) =>
+  (url === '/' ? home : path.startsWith(url)) ? 'page' : undefined;
+const pageTitle = title ? title + ' · ' + name : name;
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    {localOnly && import.meta.env.PROD && (
+      <meta
+        http-equiv="Content-Security-Policy"
+        content="connect-src 'none'; form-action 'none'"
+      />
+    )}
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#550C15" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='30' fill='%239B1720'%3E✿%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body class:list={{ home }}>
+    <div class="site">
+      <a class="skip" href="#main">
+        Đến nội dung
+      </a>
+      <header>
+        <nav aria-label="Điều hướng chính">
+          <a class="brand" href="/">
+            ✿ XUÂN QUÊ HƯƠNG 2027
+          </a>
+          <div class="links">
+            {navigation.map(({ label, path }) => (
+              <a href={path} aria-current={current(path)}>
+                {label}
+              </a>
+            ))}
+          </div>
+        </nav>
+      </header>
+      <main id="main">
+        <slot />
+      </main>
+      {!home && (
+        <footer>
+          Xuân Quê Hương 2027 · Tết Việt trên đất UAE
+          <br />
+          <a href="/ky-niem/">Góc cộng đồng &amp; kỷ niệm</a>
+        </footer>
+      )}
+    </div>
+    <nav class="mobile-nav" aria-label="Điều hướng di động">
+      {navigation.map(({ label, path, icon }) => (
+        <a href={path} aria-current={current(path)}>
+          <span aria-hidden="true">{icon}</span>
+          {label}
+        </a>
+      ))}
+    </nav>
+  </body>
+</html>

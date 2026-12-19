@@ -1,0 +1,101 @@
+---
+import { posters } from '../data/event';
+interface Props {
+  id: keyof typeof posters;
+}
+const { id } = Astro.props;
+const { title, alt } = posters[id];
+const src = '/assets/' + id + '.webp';
+---
+
+<figure data-viewer>
+  <img loading="lazy" src={src} alt={alt} />
+  <figcaption class="actions">
+    <button class="btn" aria-label={'Xem ảnh đầy đủ · ' + title}>
+      Xem ảnh đầy đủ
+    </button>
+    <a class="btn outline" href={src} download>
+      Tải ảnh gốc
+    </a>
+  </figcaption>
+  <dialog aria-label={title}>
+    <div class="bar">
+      <button aria-label="Thu nhỏ">−</button>
+      <span aria-live="polite">100%</span>
+      <button aria-label="Phóng to">+</button>
+      <button>Đóng</button>
+    </div>
+    <div class="pan" tabindex="0">
+      <img src={src} alt={alt} loading="lazy" />
+    </div>
+  </dialog>
+</figure>
+<script>
+  for (const viewer of document.querySelectorAll('[data-viewer]')) {
+    const dialog = viewer.querySelector('dialog')!;
+    const [open, minus, plus, close] = viewer.querySelectorAll('button');
+    const image = viewer.querySelector<HTMLImageElement>('.pan img')!;
+    const label = viewer.querySelector('span')!;
+    function zoom(level: number) {
+      image.style.width = level + '%';
+      image.style.maxHeight = level === 100 ? '100%' : 'none';
+      label.textContent = level + '%';
+      minus.disabled = level === 100;
+      plus.disabled = level === 400;
+      minus.onclick = () => zoom(level - 50);
+      plus.onclick = () => zoom(level + 50);
+    }
+    open.onclick = () => {
+      zoom(100);
+      dialog.showModal();
+      image.parentElement!.scrollTo(0, 0);
+    };
+    close.onclick = () => dialog.close();
+  }
+</script>
+<style>
+  figure {
+    margin: 0;
+    min-width: 0;
+  }
+  figure > img {
+    display: block;
+    margin: auto;
+    width: 100%;
+    max-height: 720px;
+    object-fit: contain;
+    border-radius: 14px;
+  }
+  figcaption {
+    margin-block: 18px;
+  }
+  dialog[open] {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    background: #26060a;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    color: white;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    padding: calc(8px + env(safe-area-inset-top)) 0 8px;
+  }
+  .pan {
+    flex: 1;
+    overflow: auto;
+  }
+  .pan img {
+    display: block;
+    max-width: none;
+    object-fit: contain;
+  }
+</style>

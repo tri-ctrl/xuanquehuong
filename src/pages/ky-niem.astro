@@ -1,0 +1,57 @@
+---
+import Layout from '../components/Layout.astro';
+import { albums, news } from '../data/gallery';
+---
+
+<Layout title="Góc cộng đồng">
+  <div class="wrap">
+    <div class="eyebrow">Xuân Quê Hương 2027</div>
+    <h1>Góc cộng đồng</h1>
+    <div class="grid">
+      {news.map((item) => (
+        <article class="tile">
+          <h2>{item.title}</h2>
+          <p>{item.description}</p>
+          <a class="btn" aria-label={'Xem ' + item.title} href={item.path}>
+            Xem chi tiết
+          </a>
+        </article>
+      ))}
+    </div>
+    <h2>Kỷ niệm ngày hội</h2>
+    {!albums.length && <p>Chưa có album ảnh hay video được công bố.</p>}
+    {albums.map((album) => (
+      <article>
+        <h3>{album.title}</h3>
+        <p>{album.story}</p>
+        <div class="grid">
+          {album.photos.map((photo) => (
+            <a href={photo.src}>
+              <img src={photo.src} alt={photo.alt} loading="lazy" />
+            </a>
+          ))}
+          {album.videos.map((video) => (
+            <video
+              controls
+              preload="none"
+              aria-label={video.title}
+              src={video.src}
+            >
+              <track
+                kind="captions"
+                srclang="vi"
+                src={video.captions}
+                default
+              />
+            </video>
+          ))}
+        </div>
+      </article>
+    ))}
+  </div>
+</Layout>
+<style>
+  .wrap > h2 {
+    margin-top: 48px;
+  }
+</style>

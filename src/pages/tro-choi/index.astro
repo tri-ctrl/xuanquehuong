@@ -1,0 +1,30 @@
+---
+import Layout from '../../components/Layout.astro';
+import { games } from '../../data/games';
+---
+
+<Layout title="Chơi Tết">
+  <div class="wrap">
+    <div class="eyebrow">Hội xuân · Chơi cùng gia đình</div>
+    <h1>Chơi Tết 2027</h1>
+    <p>Khám phá trò chơi văn hóa Việt. Chơi miễn phí, không cần tài khoản.</p>
+    <div class="grid">
+      {games.map((game) => (
+        <article class="tile">
+          <span class="symbol" aria-hidden="true">
+            {game.icon}
+          </span>
+          <h2>{game.title}</h2>
+          <p>{game.description}</p>
+          <a
+            class="btn"
+            href={'/tro-choi/' + game.slug + '/'}
+            aria-label={'Khám phá ' + game.title}
+          >
+            Khám phá
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</Layout>

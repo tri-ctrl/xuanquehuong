@@ -1,0 +1,224 @@
+---
+import Layout from '../components/Layout.astro';
+import { stops } from '../data/village';
+---
+
+<Layout title="Làng Tết">
+  <div class="wrap">
+    <div class="eyebrow">Khám phá văn hóa Việt</div>
+    <h1>Làng Tết quê hương</h1>
+    <p>
+      Chọn một điểm dừng để khám phá. Đây là làng Tết minh họa, không phải sơ đồ
+      địa điểm thực tế.
+    </p>
+    <div class="village">
+      <div class="scene" role="group" aria-label="Chín điểm dừng trong làng">
+        <svg viewBox="0 0 900 750" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x2="0" y2="1">
+              <stop stop-color="#ffdeb0" />
+              <stop offset="1" stop-color="#fff3ce" />
+            </linearGradient>
+            <g id="house">
+              <path
+                fill="#f6c371"
+                stroke="#79412b"
+                stroke-width="4"
+                d="M-82 0H82V72H-82Z"
+              />
+              <path
+                d="M-60 0V72M0 0V72M60 0V72"
+                stroke="#862620"
+                stroke-width="18"
+              />
+              <path
+                fill="#a03229"
+                stroke="#6d2c24"
+                stroke-width="5"
+                d="M-114 -12Q-82 -2 -62 -48H62Q82 -2 114 -12L94 9H-94Z"
+              />
+              <path
+                d="M-90 -9H90M-76 -25H76"
+                stroke="#e69547"
+                stroke-width="5"
+              />
+              <path
+                d="M-94 74H94M-102 83H102"
+                stroke="#fff0c0"
+                stroke-width="8"
+              />
+            </g>
+            <g id="tree">
+              <path d="M0 0V-85" stroke="#66452c" stroke-width="13" />
+              <circle cy="-90" r="49" fill="#315a43" />
+              <circle cx="-28" cy="-67" r="31" fill="#537348" />
+              <circle cx="-18" cy="-95" r="7" fill="#efad48" />
+              <circle cx="21" cy="-72" r="9" fill="#efad48" />
+            </g>
+            <g id="flower" fill="#efa0a6">
+              <circle cx="-11" r="10" />
+              <circle cy="-10" r="10" />
+              <circle cx="11" r="10" />
+              <circle cy="10" r="10" />
+              <circle r="6" fill="#ffde8a" />
+            </g>
+          </defs>
+          <rect width="900" height="750" fill="url(#sky)" />
+          <circle cx="594" cy="83" r="60" fill="#e68b48" />
+          <path
+            d="M0 80Q80 -48 290 115Q380 -60 587 148Q809 -70 900 78V750H0"
+            fill="#a5ac70"
+          />
+          <path d="M0 188Q200 97 470 168T900 166V750H0" fill="#d2cd86" />
+          <path
+            d="M0 721Q196 766 328 579T621 374T916 240"
+            stroke="#78a895"
+            stroke-width="86"
+            fill="none"
+          />
+          <path
+            d="M-10 253Q135 204 371 246T762 210M12 505Q230 470 481 509T910 530M243 140Q324 352 220 674M635 735Q735 572 584 200"
+            fill="none"
+            stroke="#ffe4ac"
+            stroke-width="33"
+          />
+          <use href="#house" transform="translate(431 100) scale(1.34)" />
+          <use href="#house" transform="translate(137 118) scale(.88)" />
+          <use href="#tree" transform="translate(754 215) scale(1.48)" />
+          <use href="#tree" x="292" y="215" />
+          <use href="#tree" x="52" y="439" />
+          <use href="#house" x="171" y="335" />
+          <use href="#house" x="475" y="335" />
+          <use href="#tree" x="338" y="464" />
+          <ellipse
+            cx="746"
+            cy="396"
+            rx="108"
+            ry="75"
+            fill="#ebb86a"
+            stroke="#fff1bf"
+            stroke-width="8"
+          />
+          <use href="#house" x="148" y="566" />
+          <use href="#house" x="440" y="557" />
+          <use href="#house" transform="translate(736 557) scale(1.18)" />
+          <use href="#tree" x="871" y="702" />
+          <path
+            d="M0 0Q121 100 331 23M900 0Q845 84 711 51"
+            stroke="#704527"
+            fill="none"
+            stroke-width="7"
+          />
+          {[22, 73, 125, 175, 251, 307, 720, 787, 839, 878].map((x, i) => (
+            <use
+              href="#flower"
+              x={x}
+              y={i === 0 || i === 9 ? 20 : 45 + (i % 3) * 7}
+            />
+          ))}
+        </svg>
+        {stops.map(([name, , , , x, y], i) => (
+          <button
+            class="spot"
+            style={{ left: x + '%', top: y + '%' }}
+            aria-label={name}
+            aria-controls={'place-' + i}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+          >
+            {i + 1}
+          </button>
+        ))}
+      </div>
+      <div class="stops">
+        {stops.map(([name, text, path, label], i) => (
+          <details id={'place-' + i} name="places" open={i === 0}>
+            <summary>
+              {i + 1}. {name}
+            </summary>
+            <p>{text}</p>
+            <a class="btn" href={path}>
+              {label}
+            </a>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</Layout>
+<script>
+  const spots = document.querySelectorAll<HTMLButtonElement>('.spot');
+  spots.forEach((spot) => {
+    const place = document.getElementById(
+      spot.getAttribute('aria-controls')!,
+    ) as HTMLDetailsElement;
+    place.ontoggle = () =>
+      spot.setAttribute('aria-pressed', String(place.open));
+    spot.onclick = () => {
+      place.open = true;
+      place.querySelector('summary')!.focus({ preventScroll: true });
+      place.scrollIntoView({ block: 'nearest' });
+    };
+  });
+</script>
+<style>
+  .village {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 24px;
+    align-items: start;
+    margin-top: 28px;
+  }
+  .scene {
+    position: relative;
+    border: 3px double var(--gold);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  svg {
+    display: block;
+    width: 100%;
+  }
+  .spot {
+    position: absolute;
+    translate: -50% -50%;
+    border-radius: 50%;
+    border: 2px solid var(--light);
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    font-weight: 800;
+    box-shadow: 0 4px 8px #4e271fa6;
+  }
+  .spot[aria-pressed='true'] {
+    background: var(--cream);
+    color: var(--red);
+    border-color: var(--red);
+  }
+  details {
+    border-bottom: 1px solid #c3954366;
+    padding-inline: 12px;
+  }
+  details[open] {
+    background: #fffaf0;
+    padding-bottom: 16px;
+    border-radius: 14px;
+  }
+  summary {
+    cursor: pointer;
+    min-height: 46px;
+    color: var(--green);
+    font: bold 1.22rem/1.3 var(--serif);
+    padding-block: 10px;
+  }
+  details[open] summary {
+    color: var(--red);
+  }
+  details p {
+    margin-top: 0;
+  }
+  @media (max-width: 820px) {
+    .village {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

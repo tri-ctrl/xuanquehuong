@@ -1,0 +1,158 @@
+<div class="ornaments" aria-hidden="true">
+  <div class="sun-disc" aria-hidden="true"></div>
+  <div class="silk" aria-hidden="true"></div>
+  <svg
+    class="hero-art"
+    viewBox="0 0 1200 650"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true"
+  >
+    <defs>
+      <g id="blossom">
+        <g fill="#d68b9b">
+          <ellipse cy="-8" rx="5" ry="9" />
+          <ellipse cy="-8" rx="5" ry="9" transform="rotate(72)" />
+          <ellipse cy="-8" rx="5" ry="9" transform="rotate(144)" />
+          <ellipse cy="-8" rx="5" ry="9" transform="rotate(216)" />
+          <ellipse cy="-8" rx="5" ry="9" transform="rotate(288)" />
+        </g>
+        <circle r="3" fill="#c39543" />
+      </g>
+      <g id="lantern">
+        <path d="M0 0V40" stroke="#956a25" />
+        <rect x="-17" y="40" width="34" height="5" rx="2" fill="#c39543" />
+        <ellipse cy="69" rx="29" ry="25" fill="#9b1720" />
+        <ellipse cy="69" rx="15" ry="25" fill="none" stroke="#c39543" />
+        <path
+          d="M0 44V94M-17 95H17M0 95V116"
+          stroke="#c39543"
+          stroke-width="2"
+        />
+      </g>
+      <g id="branch">
+        <path
+          d="M0 0Q80 50 180 25M45 25Q85 0 120 -25M85 32Q115 65 155 75"
+          fill="none"
+          stroke="#79551f"
+          stroke-width="3"
+        />
+        <use href="#blossom" x="48" y="24" />
+        <use href="#blossom" x="95" y="5" />
+        <use href="#blossom" x="120" y="-25" />
+        <use href="#blossom" x="155" y="75" />
+        <use href="#blossom" x="180" y="25" />
+      </g>
+    </defs>
+    <use href="#branch" transform="translate(0 40) scale(1.25)" />
+    <use href="#branch" transform="translate(1200 40) scale(-1.25 1.25)" />
+    <g transform="translate(125 75)">
+      <g class="sway">
+        <use href="#lantern" />
+      </g>
+    </g>
+    <g transform="translate(1075 75)">
+      <g class="sway">
+        <use href="#lantern" />
+      </g>
+    </g>
+    <g fill="none" stroke="#c39543" opacity=".4">
+      <path d="M0 560Q60 500 120 560T240 560M0 580Q60 520 120 580T240 580M960 560Q1020 500 1080 560T1200 560M960 580Q1020 520 1080 580T1200 580" />
+    </g>
+  </svg>
+  {Array.from({ length: 8 }, (_, i) => (
+    <span
+      class="petal"
+      style={{ left: i * 13 + '%', animationDelay: -i * 1.7 + 's' }}
+    >
+      ✿
+    </span>
+  ))}
+</div>
+<style>
+  .ornaments {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+    isolation: isolate;
+  }
+  .hero-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.85;
+  }
+  .sway {
+    transform-origin: 0 0;
+    animation: sway 7s ease-in-out infinite alternate;
+  }
+  .sun-disc {
+    position: absolute;
+    width: min(68vw, 600px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    top: 42%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, #dca24b24, transparent 70%);
+    border: 1px solid #e9c77844;
+    box-shadow:
+      0 0 0 18px #e9c77809,
+      0 0 0 40px #e9c77808;
+    animation: halo 9s ease-in-out infinite alternate;
+  }
+  .silk {
+    position: absolute;
+    inset: -35%;
+    background: conic-gradient(
+      from 20deg,
+      transparent,
+      #e7a95816,
+      transparent 35%,
+      #e7a95816,
+      transparent 75%
+    );
+    animation: silk 32s linear infinite;
+  }
+  .petal {
+    position: absolute;
+    top: -30px;
+    color: #d68b9b;
+    opacity: 0.35;
+    font-size: 12px;
+    animation: fall 18s linear infinite;
+  }
+  @keyframes halo {
+    from {
+      opacity: 0.55;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes silk {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes fall {
+    to {
+      transform: translate(90px, 110vh) rotate(300deg);
+    }
+  }
+  @keyframes sway {
+    from {
+      transform: rotate(-3deg);
+    }
+    to {
+      transform: rotate(3deg);
+    }
+  }
+  @media (max-width: 720px) {
+    .hero-art {
+      opacity: 0.4;
+    }
+  }
+</style>

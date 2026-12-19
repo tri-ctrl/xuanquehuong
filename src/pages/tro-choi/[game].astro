@@ -1,0 +1,33 @@
+---
+import Layout from '../../components/Layout.astro';
+import { games } from '../../data/games';
+import '../../styles/play.css';
+export function getStaticPaths() {
+  return games.flatMap((game) =>
+    'instructions' in game
+      ? [{ params: { game: game.slug }, props: { game } }]
+      : [],
+  );
+}
+const { game } = Astro.props;
+---
+
+<Layout title={game.title}>
+  <div class="wrap play" data-game={game.id}>
+    <a class="back" href="/tro-choi/">
+      ← Chơi Tết
+    </a>
+    <h1>{game.title}</h1>
+    <p>{game.instructions}</p>
+    <div class="tile">
+      <div id="activity"></div>
+      <p id="feedback" role="status"></p>
+      <button class="outline" id="restart">
+        Chơi lại
+      </button>
+    </div>
+  </div>
+</Layout>
+<script>
+  import '../../lib/culture';
+</script>

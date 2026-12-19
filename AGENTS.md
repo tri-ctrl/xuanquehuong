@@ -8,7 +8,7 @@ Palette red #A61018, gold #D5A343, paper #FAF2DD, green #28543C, pink #ECA1B0. E
 ## Workflow
 Read PLAN.md and CODEX.md before changes. Inspect existing files and git status. Work one milestone at a time; reuse existing code. Run relevant checks and report actual outcomes. Never mark untested work verified. Record changed files, decisions, blockers and next milestone in SESSION_STATE.md. Do not overwrite user changes or deploy production without approval.
 ## Acceptance
-npm run build succeeds; type checks and tests pass; no browser console errors; responsive checks at 320/390/768/1440; games playable with touch and keyboard; registration opens existing links; event timing uses UAE offset; content and photos approved. CMS authentication must be tested before enabling write access.
+npm run build succeeds; type checks and tests pass; no browser console errors; responsive checks at 320/390/768/1280/1440/1920/3840; games playable with touch and keyboard; registration opens existing links; event timing uses UAE offset; content and photos approved. Verify both stage games offline after loading, including fullscreen, duplicate prevention, recovery and CSV export.
 
 ## Approved homepage revision (supersedes earlier hero layout)
 The homepage hero must be centered and ordered: organizer information (Đại sứ quán Việt Nam tại UAE, phối hợp với Ban Liên lạc cộng đồng), event title Xuân Quê Hương 2027, subtitle Tết Việt trên đất UAE, prominent countdown, date/time (Saturday 16 January 2027, 13:00–20:00 UAE), venue Gardenia Resort, UAE, then CTA. Keep four countdown units in one row at 320px and above. Use start 2027-01-16T14:00:00+04:00 and end 2027-01-16T20:00:00+04:00; handle upcoming/live/completed without negative values. Keep original poster and QR accessible; no new forms. Preserve Village and Game Center. Verify at 320/390/768/1280/1440px and record evidence. Prioritize important information above decorative artwork; do not promise all content fits every viewport height.
@@ -54,3 +54,6 @@ Preserve V5.2 content and red background. Top-center organizers; middle-center t
 
 ## V5.4 — CTA clearance
 Keep the three-zone home layout. Reserve at least 32 CSS px between CTA bottom and mobile navigation top, and 48 CSS px below CTA on desktop. Mobile navigation stays in normal flow on home and respects safe-area inset. Short viewports may scroll naturally. Preserve equal CTA dimensions and all other features.
+
+## V6.1 — Current implementation
+IMPLEMENTATION_PROMPT.md supersedes earlier conflicting requirements. Preserve V5.5 including the V5.4 Home layout. Current colors are #9B1720, #550C15, #82151C, #C39543, #FFE5AD, #FFF5DF, #FAF2DF and #315A43. Keep stage games local to one MC browser with physical tickets. The MC projects the same game page and checks paper tickets manually. Keep the seven independent games public. Registration QR codes and links belong only to the original registration flow. No CMS. Run milestones continuously and log evidence in SESSION_STATE.md. The root prototype and reference/v5.5 are historical inputs excluded from deployment.

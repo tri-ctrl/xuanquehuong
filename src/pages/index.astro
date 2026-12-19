@@ -1,0 +1,307 @@
+---
+import Layout from '../components/Layout.astro';
+import Ornaments from '../components/Ornaments.astro';
+import { navigation } from '../data/site';
+const routes = Object.fromEntries(
+  navigation.map((item) => [item.legacy, item.path]),
+);
+---
+
+<Layout>
+  <script define:vars={{ routes }}>
+    const target = routes[location.hash.slice(1)];
+    if (typeof target === 'string' && target !== '/') location.replace(target);
+  </script>
+  <section class="hero-frame" id="home">
+    <Ornaments />
+    <div class="organizers">
+      <strong>Đại sứ quán Việt Nam tại UAE</strong>
+      <strong>Ban Liên lạc cộng đồng</strong>
+    </div>
+    <div class="hero-middle">
+      <h1>
+        Xuân Quê Hương <span>2027</span>
+      </h1>
+      <p class="lead">Tết Việt trên đất UAE</p>
+      <div
+        class="count"
+        id="count"
+        role="timer"
+        aria-label="Đếm ngược đến 14 giờ, giờ UAE"
+      >
+        {['Ngày', 'Giờ', 'Phút', 'Giây'].map((label) => (
+          <div>
+            <strong>–</strong>
+            <small>{label}</small>
+          </div>
+        ))}
+      </div>
+      <div id="status" role="status" hidden></div>
+      <div class="event-details">
+        <p>
+          <strong>16.01.2027</strong>
+          <br />
+          13:00–20:00 UAE · Dự kiến
+        </p>
+        <p>
+          <strong>Gardenia Resort</strong>
+          <br />
+          UAE
+        </p>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="btn" href="/lang-tet/">
+        Khám phá Làng Tết
+      </a>
+      <a class="btn outline" href="/tham-du/">
+        Tham dự
+      </a>
+    </div>
+  </section>
+</Layout>
+<script>
+  import { countdown } from '../lib/countdown';
+  import { navigation } from '../data/site';
+  const count = document.getElementById('count')!;
+  const status = document.getElementById('status')!;
+  function tick() {
+    const result = countdown(Date.now());
+    status.hidden = result.state === 'upcoming';
+    count.hidden = !status.hidden;
+    if (result.state === 'upcoming') {
+      count
+        .querySelectorAll('strong')
+        .forEach(
+          (node, i) =>
+            (node.textContent = String(result.units[i]).padStart(2, '0')),
+        );
+    } else {
+      const message =
+        result.state === 'live'
+          ? 'Ngày hội xuân đang diễn ra!'
+          : 'Cảm ơn bà con đã tham dự!';
+      if (status.textContent !== message) status.textContent = message;
+    }
+  }
+  tick();
+  setInterval(tick, 1000);
+  function reset() {
+    window.scrollTo(0, 0);
+  }
+  history.scrollRestoration = 'manual';
+  window.addEventListener('pageshow', () => {
+    tick();
+    requestAnimationFrame(reset);
+  });
+  window.addEventListener('hashchange', () => {
+    const item = navigation.find(
+      (item) => item.legacy === location.hash.slice(1),
+    );
+    if (item?.path === '/') reset();
+    else if (item) location.replace(item.path);
+  });
+  document.querySelectorAll<HTMLAnchorElement>('a[href="/"]').forEach((link) =>
+    link.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      history.replaceState(null, '', '/');
+      reset();
+    }),
+  );
+</script>
+<style>
+  :global(body.home),
+  :global(.home header),
+  :global(.home .mobile-nav) {
+    background: var(--deep);
+  }
+  :global(.home main) {
+    display: flex;
+  }
+  .hero-frame {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    isolation: isolate;
+    text-align: center;
+    color: var(--cream);
+    background: radial-gradient(
+      ellipse at 50% 38%,
+      #a92532 0%,
+      var(--hero) 45%,
+      var(--deep) 100%
+    );
+    display: grid;
+    grid-template-rows: auto minmax(min-content, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    gap: clamp(16px, 3svh, 40px);
+    padding: clamp(20px, 4svh, 48px) clamp(12px, 4vw, 48px)
+      max(48px, 5svh, env(safe-area-inset-bottom));
+  }
+  .organizers {
+    display: flex;
+    flex-direction: column;
+    font-size: clamp(0.72rem, 1.15vw, 0.95rem);
+    line-height: 1.55;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+    gap: 3px;
+    text-wrap: balance;
+  }
+  .organizers strong {
+    font-weight: 500;
+  }
+  .hero-middle {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  h1 {
+    font-size: clamp(2rem, min(7vw, 8svh), 5.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+    margin: 0;
+    color: var(--cream);
+    text-shadow: 0 8px 35px #30000888;
+  }
+  h1 span {
+    display: block;
+    font-size: clamp(4rem, min(19vw, 17svh), 10rem);
+    line-height: 0.95;
+    letter-spacing: -0.065em;
+    margin-top: 8px;
+    color: var(--light);
+    background: linear-gradient(170deg, #fff4cd 12%, #f1cf83 48%, #bd893b 95%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 8px 24px #30000866);
+  }
+  .lead {
+    font: italic clamp(0.95rem, 1.7vw, 1.25rem)/1.6 var(--serif);
+    margin: 8px 0 14px;
+    color: var(--light);
+  }
+  .count,
+  .event-details,
+  .actions,
+  #status {
+    width: min(100%, 460px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .count {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-bottom: 10px;
+  }
+  .count div,
+  #status {
+    padding: 10px 3px;
+    background: #570b1766;
+    border: 1px solid #e9c77880;
+    border-radius: 12px;
+    box-shadow:
+      inset 0 1px 0 #fff2c233,
+      0 12px 25px #30000844;
+    backdrop-filter: blur(8px);
+  }
+  #status {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+  }
+  .count strong {
+    display: block;
+    font:
+      600 clamp(1.5rem, 3vw, 2.4rem)/1.15 system-ui,
+      sans-serif;
+    color: var(--light);
+    font-variant-numeric: tabular-nums;
+  }
+  .count small {
+    color: #fff5df;
+    font-weight: 600;
+    opacity: 1;
+    font-size: 0.75rem;
+  }
+  .event-details {
+    border-top: 1px solid #e9c77855;
+    line-height: 1.4;
+    font-size: 0.8rem;
+    padding: 8px 0 12px;
+    color: var(--light);
+  }
+  .event-details p {
+    margin: 4px 0;
+  }
+  .event-details p + p {
+    border-left: 1px solid #c3954370;
+    padding-left: 10px;
+  }
+  .event-details strong {
+    font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+    color: var(--cream);
+  }
+  .actions {
+    gap: 10px;
+  }
+  .actions .btn {
+    font-size: 0.9rem;
+    min-height: 48px;
+    padding: 10px 6px;
+  }
+  .btn:not(.outline) {
+    background: linear-gradient(115deg, #f8e1a4, #d6a64e);
+    color: #58101a;
+  }
+  .btn.outline {
+    border-color: #e9c778;
+    color: var(--cream);
+    background: #ffffff09;
+  }
+  @media (max-width: 720px) {
+    .hero-frame {
+      padding: clamp(16px, 3svh, 28px) 12px 32px;
+      gap: clamp(16px, 3svh, 28px);
+    }
+    h1 {
+      font-size: clamp(1.9rem, 8vw, 3.5rem);
+    }
+    h1 span {
+      font-size: clamp(4rem, min(23vw, 14svh), 7rem);
+    }
+    .count {
+      gap: 6px;
+    }
+    .count div {
+      padding: 6px 2px;
+    }
+    .count small {
+      font-size: 0.68rem;
+    }
+    .event-details {
+      font-size: 0.72rem;
+    }
+    .actions .btn {
+      font-size: 0.8rem;
+    }
+  }
+  @media (max-width: 360px) {
+    .event-details {
+      font-size: 0.68rem;
+      letter-spacing: -0.02em;
+    }
+  }
+  @media (max-height: 650px) {
+    .lead {
+      margin: 4px 0 8px;
+    }
+    .count div {
+      padding-block: 5px;
+    }
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+import Layout from '../components/Layout.astro';
+import Poster from '../components/Poster.astro';
+import { registration } from '../data/event';
+---
+
+<Layout title="Tham dự">
+  <div class="wrap">
+    <h1>Hẹn gặp nhau ngày hội xuân</h1>
+    <div class="spread">
+      <Poster id="event" />
+      <div>
+        <h2>Đăng ký tham dự</h2>
+        <p>Quét mã QR trên thư mời hoặc mở biểu mẫu tương ứng.</p>
+        {registration.map(([label, url], i) => (
+          <a class:list={['btn', { outline: i === 1 }]} href={url}>
+            {label}
+          </a>
+        ))}
+        <p>
+          Thư mời gốc ghi 14:00–19:00. Theo{' '}
+          <a href="/thong-tin/">chương trình dự kiến</a>, thời gian đón khách là
+          13:00, khai hội lúc 14:00 và bế mạc lúc 20:00 ngày 16/01/2027 (giờ
+          UAE).
+        </p>
+      </div>
+    </div>
+  </div>
+</Layout>
+<style>
+  .spread {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(24px, 5vw, 80px);
+  }
+  h2 {
+    font-size: 1.8rem;
+  }
+  .btn {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 720px) {
+    .spread {
+      grid-template-columns: 1fr;
+    }
+    .spread > div {
+      grid-row: 1;
+    }
+  }
+</style>

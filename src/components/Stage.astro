@@ -1,0 +1,219 @@
+---
+import Layout from './Layout.astro';
+import Ornaments from './Ornaments.astro';
+import type { Game } from '../lib/stage/session';
+import '../styles/stage.css';
+interface Props {
+  game: Game;
+}
+const { game } = Astro.props;
+const loto = game === 'loto';
+const title = loto ? 'Lô tô ngày Tết' : 'Quay số may mắn';
+const restart = loto ? 'Ván mới' : 'Phiên mới';
+---
+
+<Layout title={title} localOnly>
+  <section id="stage" class:list={[game]} data-game={game}>
+    <Ornaments />
+    <div class="stage-head">
+      <div class="stage-brand">Xuân Quê Hương 2027</div>
+      <h1>{title}</h1>
+    </div>
+    <div id="warning" role="alert" hidden></div>
+    <button id="backup" hidden>
+      Tải bản sao dữ liệu lỗi
+    </button>
+    <div class="stage-layout">
+      <div class="result">
+        <div id="prize"></div>
+        <div class="display">
+          <strong id="number" aria-live="polite">
+            —
+          </strong>
+        </div>
+        <div class="counts">
+          {loto ? 'Đã gọi' : 'Đã quay'} <b id="total">0</b> · Còn lại{' '}
+          <b id="left">–</b>
+        </div>
+        <div id="recent" aria-label="Các số gần nhất"></div>
+      </div>
+      {loto && <div id="board" role="group" aria-label="Bảng số"></div>}
+    </div>
+    <div class="console">
+      <div id="notice" role="status"></div>
+      <div id="controls">
+        <div class="primary-controls">
+          <button id="draw" disabled>
+            {loto ? 'Gọi số tiếp theo' : 'Quay số'}
+          </button>
+          {loto && (
+            <>
+              <button id="pause" disabled>
+                Tạm dừng
+              </button>
+              <button id="kinh" disabled>
+                KINH!
+              </button>
+            </>
+          )}
+        </div>
+        <div class="tools">
+          <button id="settings" disabled>
+            Cài đặt
+          </button>
+          <button id="repeat" disabled>
+            Đọc lại số
+          </button>
+          <button id="sound" disabled>
+            Bật âm thanh
+          </button>
+          <button id="history" disabled>
+            Lịch sử
+          </button>
+          <button id="export" disabled>
+            Xuất kết quả
+          </button>
+          <button id="reset" disabled>
+            {restart}
+          </button>
+          <button id="fullscreen">Toàn màn hình</button>
+        </div>
+      </div>
+      <button id="hide" hidden>
+        Ẩn điều khiển
+      </button>
+    </div>
+    <p class="instructions">
+      {loto
+        ? 'MC đối chiếu dãy số với vé giấy trước khi gọi. Chọn KINH! để dừng và kiểm tra vé thủ công.'
+        : 'MC đặt dãy vé và tên giải trước khi quay. Dãy vé sẽ khóa sau lượt đầu. Kiểm tra vé giấy thủ công.'}{' '}
+      Dữ liệu chỉ lưu trong trình duyệt này. Hãy xuất kết quả trước khi bắt đầu
+      lại.
+    </p>
+    <dialog id="options" aria-labelledby="options-title">
+      <form id="config">
+        <h2 id="options-title">Cài đặt</h2>
+        <p>
+          {loto
+            ? 'Kiểm tra dãy số trên vé giấy. Gọi thủ công là chế độ mặc định.'
+            : 'Tối đa 10.000 vé hợp lệ.'}{' '}
+          Sau lượt đầu, dãy số sẽ khóa.
+        </p>
+        <fieldset id="pool">
+          <legend>Dãy số trên vé</legend>
+          <div class="pair">
+            <label>
+              Số đầu
+              <input
+                id="min"
+                type="number"
+                min="0"
+                max={loto ? 100 : 999999}
+                required
+              />
+            </label>
+            <label>
+              Số cuối
+              <input
+                id="max"
+                type="number"
+                min="0"
+                max={loto ? 100 : 999999}
+                required
+              />
+            </label>
+          </div>
+          {!loto && (
+            <>
+              <label>
+                Số chữ số tối thiểu (thêm số 0 ở đầu)
+                <input id="digits" type="number" min="1" max="6" required />
+              </label>
+              <label>
+                Loại trừ vé (nếu có)
+                <input id="excluded" placeholder="2, 17, 35" />
+              </label>
+            </>
+          )}
+        </fieldset>
+        {!loto && (
+          <label>
+            Tên giải thưởng
+            <input id="award" maxlength="48" required />
+          </label>
+        )}
+        <label>
+          Thời gian hiện số (0,3–15 giây)
+          <input
+            id="duration"
+            type="number"
+            min="0.3"
+            max="15"
+            step="0.1"
+            required
+          />
+        </label>
+        <label>
+          <input id="audio" type="checkbox" /> Bật âm thanh và đọc số nếu có
+          giọng Việt
+        </label>
+        {loto && (
+          <>
+            <label>
+              <input id="automatic" type="checkbox" /> Cho phép gọi tự động
+            </label>
+            <label>
+              Khoảng nghỉ sau mỗi số (2–120 giây)
+              <input id="interval" type="number" min="2" max="120" required />
+            </label>
+          </>
+        )}
+        <p role="alert" id="invalid"></p>
+        <div class="tools">
+          <button type="button" data-close class="outline">
+            Hủy
+          </button>
+          <button>Lưu cài đặt</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="records" aria-labelledby="records-title">
+      <button data-close>Đóng</button>
+      <h2 id="records-title">Lịch sử</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Lượt</th>
+            <th>Số</th>
+            {!loto && <th>Giải</th>}
+            <th>Giờ UAE</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </dialog>
+    <dialog id="confirm" aria-labelledby="confirm-title">
+      <h2 id="confirm-title">{restart}</h2>
+      <p>
+        Toàn bộ kết quả hiện tại sẽ bị xóa. Hãy xuất kết quả trước. Bạn có chắc
+        muốn bắt đầu lại?
+      </p>
+      <div class="tools">
+        <button data-close class="outline" autofocus>
+          Hủy
+        </button>
+        <button id="approve">Xác nhận</button>
+      </div>
+    </dialog>
+    {loto && (
+      <dialog id="celebrate" aria-labelledby="winner">
+        <h2 id="winner">KINH!</h2>
+        <p>Xin chúc mừng! MC vui lòng kiểm tra vé giấy.</p>
+        <button data-close>Trở lại bảng số</button>
+      </dialog>
+    )}
+  </section>
+</Layout>
+<script>
+  import '../lib/stage/controller';
+</script>
